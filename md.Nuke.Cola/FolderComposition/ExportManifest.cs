@@ -89,6 +89,8 @@ public class FileOrDirectory : ICloneable<FileOrDirectory>
         {
             var asResult = asExpr;
             var relPath = relativePath.ToString().Replace("\\", "/");
+            relPath = relPath.Contains('/') ? relPath : "/" + relPath;
+            
             var regex = glob.GlobToRegex();
             var match = Regex.Match(relPath, regex);
             for (int i = 1; i < match.Groups.Count; i++)
