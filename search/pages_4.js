@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['nuke_20cola_0',['Nuke.Cola',['../index.html',1,'']]]
+  ['nuka_20cola_0',['Nuka.Cola',['../index.html',1,'']]]
 ];

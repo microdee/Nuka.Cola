@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=11"/>
   <meta name="generator" content="Doxygen 1.12.0"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Nuke.Cola: Tool Extensions</title>
+  <title>Nuka.Cola: Tool Extensions</title>
   <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
   <script type="text/javascript" src="../../jquery.js"></script>
   <script type="text/javascript" src="../../dynsections.js"></script>
@@ -42,9 +42,8 @@
         <table cellspacing="0" cellpadding="0">
           <tbody>
             <tr id="projectrow">
-              <td id="projectlogo"><img alt="Logo" src="../../nuke.cola.text.onDark.small.png"/></td>
               <td id="projectalign">
-                <div id="projectname">Nuke.Cola
+                <div id="projectname">Nuka.Cola
                 </div>
               </td>
             </tr>
@@ -134,12 +133,12 @@ $(function(){initNavTree('d0/d79/ToolExtensions.html','../../'); initResizable(t
 <div class="textblock"><p><a class="anchor" id="md_Manual_2ToolExtensions"></a></p>
 <h1><a class="anchor" id="autotoc_md7"></a>
 Tool Composition</h1>
-<p>Whenever the <a class="el" href="../../df/da7/namespaceNuke.html">Nuke</a> Tooling API gives you a Tool delegate it is a clean slate, meaning you need to provide it your arguments, environment variables, how one reacts to its output etc. With the intended usage once these parameters are given to the <code>Tool</code> delegate it immediately executes the tool it represents.</p>
-<p>However there are cases when multiple tasks with one tool requires a common set of arguments, environment variables or any other parameters <code>Tool</code> accepts. In such cases the API preferably would still provide a <code>Tool</code> delegate but the user of that API shouldn't need to repeat the boilerplate setup for that task involving the tool. The solution <a class="el" href="../../d5/d78/namespaceNuke_1_1Cola.html">Nuke.Cola</a> provides is the <code>With</code> extension method which allows to combine together the parameters <code>Tool</code> accepts but in multiple steps. See:</p>
+<p>Whenever the Nuke Tooling API gives you a Tool delegate it is a clean slate, meaning you need to provide it your arguments, environment variables, how one reacts to its output etc. With the intended usage once these parameters are given to the <code>Tool</code> delegate it immediately executes the tool it represents.</p>
+<p>However there are cases when multiple tasks with one tool requires a common set of arguments, environment variables or any other parameters <code>Tool</code> accepts. In such cases the API preferably would still provide a <code>Tool</code> delegate but the user of that API shouldn't need to repeat the boilerplate setup for that task involving the tool. The solution <a class="el" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a> provides is the <code>With</code> extension method which allows to combine together the parameters <code>Tool</code> accepts but in multiple steps. See:</p>
 <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">static</span> Tool MyTool =&gt; ToolResolver.GetPathTool(<span class="stringliteral">&quot;my-tool&quot;</span>);</div>
 <div class="line"><span class="keyword">public</span> <span class="keyword">static</span> Tool MyToolMode =&gt; MyTool.With(arguments: <span class="stringliteral">&quot;my-mode&quot;</span>);</div>
 <div class="line"><span class="keyword">public</span> <span class="keyword">static</span> Tool WithFoo(<span class="keyword">this</span> Tool tool) =&gt; tool.WithEnvVar(<span class="stringliteral">&quot;FOO&quot;</span>, <span class="stringliteral">&quot;bar&quot;</span>);</div>
-<div class="line"><span class="keyword">public</span> <span class="keyword">static</span> Tool WithBins(<span class="keyword">this</span> Tool tool) =&gt; tool.WithPathVar(NukeBuild.TemporaryDirectory / <span class="stringliteral">&quot;tempBins&quot;</span>);</div>
+<div class="line"><span class="keyword">public</span> <span class="keyword">static</span> Tool WithBins(<span class="keyword">this</span> Tool tool) =&gt; tool.WithPathVar(FalloutBuild.TemporaryDirectory / <span class="stringliteral">&quot;tempBins&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// ...</span></div>
 <div class="line"> </div>
@@ -151,7 +150,7 @@ Tool Composition</h1>
 <div class="line">    .WithSemanticLogging()(<span class="stringliteral">&quot;--arg value&quot;</span>); <span class="comment">// excercise for the reader</span></div>
 </div><!-- fragment --><h1><a class="anchor" id="autotoc_md8"></a>
 ToolEx</h1>
-<p>A reimplementation of <a class="el" href="../../df/da7/namespaceNuke.html">Nuke</a>'s <code>Tool</code> with extended features. All the tool composition features are also available for <code>ToolEx</code>.</p>
+<p>A reimplementation of Nuke's <code>Tool</code> with extended features. All the tool composition features are also available for <code>ToolEx</code>.</p>
 <h2><a class="anchor" id="autotoc_md9"></a>
 Standard Input / Piping</h2>
 <p>Feed data into a tool via standard input:</p>
@@ -174,7 +173,7 @@ Standard Input / Piping</h2>
 <div class="line">    .CloseInput()                  <span class="comment">// Polly is polite and extremely patient and they will wait for us until we indicate that we&#39;re finished</span></div>
 <div class="line">    ()!                            <span class="comment">// Execute with no arguments</span></div>
 <div class="line">    .Pipe(parrot)()                <span class="comment">// Repeat again.</span></div>
-</div><!-- fragment --><p>Output (without additional <a class="el" href="../../df/da7/namespaceNuke.html">Nuke</a> logging):</p>
+</div><!-- fragment --><p>Output (without additional Nuke logging):</p>
 <div class="fragment"><div class="line">I&#39;m Polly</div>
 <div class="line">Hello</div>
 <div class="line">World</div>

@@ -1,16 +1,16 @@
 var searchData=
 [
-  ['add_0',['Add',['../d9/dd3/classNuke_1_1Cola_1_1FolderComposition_1_1ExportManifest.html#a54ec5c0c1d69124509e2e2d7b6b1c546',1,'Nuke::Cola::FolderComposition::ExportManifest']]],
-  ['appendasarguments_1',['AppendAsArguments',['../d7/d3e/classNuke_1_1Cola_1_1Arguments.html#ac241c882735133560254c0953f7fc8fb',1,'Nuke::Cola::Arguments']]],
-  ['appendnonempty_2',['AppendNonEmpty',['../dc/dd0/classNuke_1_1Cola_1_1TextExtensions.html#a6311f7a1bdd1a6d91f82a5d0b6d22e62',1,'Nuke::Cola::TextExtensions']]],
-  ['arguments_3',['Arguments',['../d7/d3e/classNuke_1_1Cola_1_1Arguments.html',1,'Nuke::Cola']]],
-  ['argumentstringhandlerex_4',['ArgumentStringHandlerEx',['../db/d9b/structNuke_1_1Cola_1_1Tooling_1_1ArgumentStringHandlerEx.html',1,'Nuke::Cola::Tooling']]],
-  ['as_5',['As',['../d8/d27/classNuke_1_1Cola_1_1FolderComposition_1_1FileOrDirectory.html#a2a7807d1e3f293d3a778521f1214d2b5',1,'Nuke::Cola::FolderComposition::FileOrDirectory']]],
-  ['asarguments_6',['AsArguments',['../d7/d3e/classNuke_1_1Cola_1_1Arguments.html#a9817945a3d46fa06f979906e2217268c',1,'Nuke::Cola::Arguments']]],
-  ['asinfo_7',['AsInfo',['../d7/dfa/classNuke_1_1Cola_1_1PathExtensions.html#a3ba4b3aa169616c3e30ba25f46679371',1,'Nuke::Cola::PathExtensions']]],
-  ['aslinkinfo_8',['AsLinkInfo',['../d7/dfa/classNuke_1_1Cola_1_1PathExtensions.html#a4368774116df820954f19f346bcfdbf5',1,'Nuke::Cola::PathExtensions']]],
-  ['aspath_9',['AsPath',['../d7/dfa/classNuke_1_1Cola_1_1PathExtensions.html#afa9b6e53863855005e04899492be0b34',1,'Nuke::Cola::PathExtensions']]],
-  ['assingleline_10',['AsSingleLine',['../dc/dd0/classNuke_1_1Cola_1_1TextExtensions.html#a97e1d7df5457687082c5d4d3d78cedbd',1,'Nuke::Cola::TextExtensions']]],
-  ['assume_11',['Assume',['../db/de1/classNuke_1_1Cola_1_1ErrorHandling.html#a5b08b5975d75ac2d73fcedb3068c4ff7',1,'Nuke::Cola::ErrorHandling']]],
-  ['attempt_12',['Attempt',['../d5/d78/namespaceNuke_1_1Cola.html#a5d4b81a95be3422d29e7c736a3e6625f',1,'Nuke::Cola']]]
+  ['add_0',['Add',['../da/deb/classNuka_1_1Cola_1_1FolderComposition_1_1ExportManifest.html#a2b599d5f4cf4e28ed64512098fc21cff',1,'Nuka::Cola::FolderComposition::ExportManifest']]],
+  ['appendasarguments_1',['AppendAsArguments',['../d3/d62/classNuka_1_1Cola_1_1Arguments.html#aca11f01586f6e2ffb41ceabb4499031d',1,'Nuka::Cola::Arguments']]],
+  ['appendnonempty_2',['AppendNonEmpty',['../d5/de2/classNuka_1_1Cola_1_1TextExtensions.html#a5351de19d9cd9577e30c89b9a7086de4',1,'Nuka::Cola::TextExtensions']]],
+  ['arguments_3',['Arguments',['../d3/d62/classNuka_1_1Cola_1_1Arguments.html',1,'Nuka::Cola']]],
+  ['argumentstringhandlerex_4',['ArgumentStringHandlerEx',['../db/d17/structNuka_1_1Cola_1_1Tooling_1_1ArgumentStringHandlerEx.html',1,'Nuka::Cola::Tooling']]],
+  ['as_5',['As',['../de/d2c/classNuka_1_1Cola_1_1FolderComposition_1_1FileOrDirectory.html#a687cdf72f648db364e94a4a2429c3f6e',1,'Nuka::Cola::FolderComposition::FileOrDirectory']]],
+  ['asarguments_6',['AsArguments',['../d3/d62/classNuka_1_1Cola_1_1Arguments.html#a071205c94414f8b1cad756583f5e6052',1,'Nuka::Cola::Arguments']]],
+  ['asinfo_7',['AsInfo',['../da/d58/classNuka_1_1Cola_1_1PathExtensions.html#a71230888d3981b5d7d18a52e535d0a9e',1,'Nuka::Cola::PathExtensions']]],
+  ['aslinkinfo_8',['AsLinkInfo',['../da/d58/classNuka_1_1Cola_1_1PathExtensions.html#ace43f7bda82770eb6abb7c93e339e01b',1,'Nuka::Cola::PathExtensions']]],
+  ['aspath_9',['AsPath',['../da/d58/classNuka_1_1Cola_1_1PathExtensions.html#aa1fbbc992fa9a1eec42728ad4440c6af',1,'Nuka::Cola::PathExtensions']]],
+  ['assingleline_10',['AsSingleLine',['../d5/de2/classNuka_1_1Cola_1_1TextExtensions.html#a331519700f7f7ed12e1ae47ae44e667b',1,'Nuka::Cola::TextExtensions']]],
+  ['assume_11',['Assume',['../d5/dff/classNuka_1_1Cola_1_1ErrorHandling.html#aca9e7c1369c39ba5e5e662815af42f8b',1,'Nuka::Cola::ErrorHandling']]],
+  ['attempt_12',['Attempt',['../d8/d86/namespaceNuka_1_1Cola.html#a4ece0fe28730c284bfb9ce051f437216',1,'Nuka::Cola']]]
 ];

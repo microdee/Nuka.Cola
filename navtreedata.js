@@ -24,7 +24,7 @@
 */
 var NAVTREE =
 [
-  [ "Nuke.Cola", "index.html", [
+  [ "Nuka.Cola", "index.html", [
     [ "Legal", "index.html#Legal", null ],
     [ "Build Plugins", "de/d4b/BuildPlugins.html", [
       [ "ImplicitBuildInterface plugins", "de/d4b/BuildPlugins.html#autotoc_md0", null ],
@@ -75,7 +75,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d8/d27/classNuke_1_1Cola_1_1FolderComposition_1_1FileOrDirectory.html#a2a7807d1e3f293d3a778521f1214d2b5"
+"da/d58/classNuka_1_1Cola_1_1PathExtensions.html#af44113ffcc182268b96bf052fcdd70ff"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

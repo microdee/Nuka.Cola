@@ -1,9 +1,9 @@
 var searchData=
 [
-  ['valueorerror_3c_20t_20_3e_0',['ValueOrError&lt; T &gt;',['../d5/d78/namespaceNuke_1_1Cola.html#a6b4a52d441ee71b5f38660d6aef33262',1,'Nuke::Cola']]],
+  ['valueorerror_3c_20t_20_3e_0',['ValueOrError&lt; T &gt;',['../d8/d86/namespaceNuka_1_1Cola.html#ab97546dde4ae152e277cc4f23d707a26',1,'Nuka::Cola']]],
   ['vcpkg_1',['VCPKG',['../d7/dd8/ToolSupport.html#autotoc_md12',1,'']]],
-  ['vcpkg_2',['Vcpkg',['../db/d57/classNuke_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#a51162c0e4cca22d42d76d3ed739ee39e',1,'Nuke::Cola::Tooling::VcpkgTasks']]],
-  ['vcpkgpathinproject_3',['VcpkgPathInProject',['../db/d57/classNuke_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#adb49b6eb0921e52fcc0a849e8744be01',1,'Nuke::Cola::Tooling::VcpkgTasks']]],
-  ['vcpkgpathoverride_4',['VcpkgPathOverride',['../db/d57/classNuke_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#a13a90a1414122c8635f5f8a7e5e5953b',1,'Nuke::Cola::Tooling::VcpkgTasks']]],
-  ['vcpkgtasks_5',['VcpkgTasks',['../db/d57/classNuke_1_1Cola_1_1Tooling_1_1VcpkgTasks.html',1,'Nuke::Cola::Tooling']]]
+  ['vcpkg_2',['Vcpkg',['../d1/d5a/classNuka_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#ad3b9575df68389fb831185952ae42a1b',1,'Nuka::Cola::Tooling::VcpkgTasks']]],
+  ['vcpkgpathinproject_3',['VcpkgPathInProject',['../d1/d5a/classNuka_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#a5600667dd038d63c8a593f04b9a9339f',1,'Nuka::Cola::Tooling::VcpkgTasks']]],
+  ['vcpkgpathoverride_4',['VcpkgPathOverride',['../d1/d5a/classNuka_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#ad6336634939b2e699c92419cf587b89a',1,'Nuka::Cola::Tooling::VcpkgTasks']]],
+  ['vcpkgtasks_5',['VcpkgTasks',['../d1/d5a/classNuka_1_1Cola_1_1Tooling_1_1VcpkgTasks.html',1,'Nuka::Cola::Tooling']]]
 ];

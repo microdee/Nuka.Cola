@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=11"/>
   <meta name="generator" content="Doxygen 1.12.0"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Nuke.Cola: Folder Composition</title>
+  <title>Nuka.Cola: Folder Composition</title>
   <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
   <script type="text/javascript" src="../../jquery.js"></script>
   <script type="text/javascript" src="../../dynsections.js"></script>
@@ -42,9 +42,8 @@
         <table cellspacing="0" cellpadding="0">
           <tbody>
             <tr id="projectrow">
-              <td id="projectlogo"><img alt="Logo" src="../../nuke.cola.text.onDark.small.png"/></td>
               <td id="projectalign">
-                <div id="projectname">Nuke.Cola
+                <div id="projectname">Nuka.Cola
                 </div>
               </td>
             </tr>
@@ -130,10 +129,10 @@ $(function(){initNavTree('da/d82/FolderComposition.html','../../'); initResizabl
 </ul>
 </div>
 <div class="textblock"><p><a class="anchor" id="md_Manual_2FolderComposition"></a></p>
-<p>There are cases when one project needs to compose from one pre-existing rigid folder structure of one dependency to another rigid folder structure of the current project. For scenarios like this <a class="el" href="../../d5/d78/namespaceNuke_1_1Cola.html">Nuke.Cola</a> provides <code>ImportFolder</code> build class extension method which will copy/link the target folder and its contents according to some instructions expressed by either a YAML manifest file (by default <code>export.yml</code>) in the imported folder or provided explicitly to the <code>ImportFolder</code> extension method.</p>
+<p>There are cases when one project needs to compose from one pre-existing rigid folder structure of one dependency to another rigid folder structure of the current project. For scenarios like this <a class="el" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a> provides <code>ImportFolder</code> build class extension method which will copy/link the target folder and its contents according to some instructions expressed by either a YAML manifest file (by default <code>export.yml</code>) in the imported folder or provided explicitly to the <code>ImportFolder</code> extension method.</p>
 <p>For example the following target:</p>
 <div class="fragment"><div class="line">[ImplicitBuildInterface]</div>
-<div class="line"><span class="keyword">public</span> <span class="keyword">interface </span>IImportTestFolders : INukeBuild</div>
+<div class="line"><span class="keyword">public</span> <span class="keyword">interface </span>IImportTestFolders : IFalloutBuild</div>
 <div class="line">{</div>
 <div class="line">    Target ImportTestFolders =&gt; _ =&gt; _</div>
 <div class="line">        .Executes(() =&gt; </div>

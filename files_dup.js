@@ -1,4 +1,4 @@
 var files_dup =
 [
-    [ "md.Nuke.Cola", "dir_6f7b85e673726cd8409f4e483f752bd3.html", "dir_6f7b85e673726cd8409f4e483f752bd3" ]
+    [ "Nuka.Cola", "dir_b4833cedc4ff2d2aecc5b1eae18c1aa6.html", "dir_b4833cedc4ff2d2aecc5b1eae18c1aa6" ]
 ];

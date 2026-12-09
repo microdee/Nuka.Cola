@@ -1,4 +1,4 @@
 var namespaces_dup =
 [
-    [ "Nuke", "df/da7/namespaceNuke.html", "df/da7/namespaceNuke" ]
+    [ "Nuka", "d7/d84/namespaceNuka.html", "d7/d84/namespaceNuka" ]
 ];

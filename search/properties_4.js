@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['vcpkg_0',['Vcpkg',['../db/d57/classNuke_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#a51162c0e4cca22d42d76d3ed739ee39e',1,'Nuke::Cola::Tooling::VcpkgTasks']]],
-  ['vcpkgpathinproject_1',['VcpkgPathInProject',['../db/d57/classNuke_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#adb49b6eb0921e52fcc0a849e8744be01',1,'Nuke::Cola::Tooling::VcpkgTasks']]],
-  ['vcpkgpathoverride_2',['VcpkgPathOverride',['../db/d57/classNuke_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#a13a90a1414122c8635f5f8a7e5e5953b',1,'Nuke::Cola::Tooling::VcpkgTasks']]]
+  ['vcpkg_0',['Vcpkg',['../d1/d5a/classNuka_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#ad3b9575df68389fb831185952ae42a1b',1,'Nuka::Cola::Tooling::VcpkgTasks']]],
+  ['vcpkgpathinproject_1',['VcpkgPathInProject',['../d1/d5a/classNuka_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#a5600667dd038d63c8a593f04b9a9339f',1,'Nuka::Cola::Tooling::VcpkgTasks']]],
+  ['vcpkgpathoverride_2',['VcpkgPathOverride',['../d1/d5a/classNuka_1_1Cola_1_1Tooling_1_1VcpkgTasks.html#ad6336634939b2e699c92419cf587b89a',1,'Nuka::Cola::Tooling::VcpkgTasks']]]
 ];

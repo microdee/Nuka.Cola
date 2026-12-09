@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['delete_0',['Delete',['../d7/dfa/classNuke_1_1Cola_1_1PathExtensions.html#a6e24f0affb68fee1d008520b7c8c2021',1,'Nuke::Cola::PathExtensions']]]
+  ['delete_0',['Delete',['../da/d58/classNuka_1_1Cola_1_1PathExtensions.html#a59fd818514ee68a1933c88eb35b3eda9',1,'Nuka::Cola::PathExtensions']]]
 ];

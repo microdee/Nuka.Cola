@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['xrepopackage_0',['XRepoPackage',['../d7/df9/namespaceNuke_1_1Cola_1_1Tooling_1_1XMake.html#aaacfe46f4f47d80cf6db61bbb2fa2977',1,'Nuke::Cola::Tooling::XMake']]],
-  ['xrepopackageartifact_1',['XRepoPackageArtifact',['../d7/df9/namespaceNuke_1_1Cola_1_1Tooling_1_1XMake.html#af9df83b96a3c19548f442ba6fddf7757',1,'Nuke::Cola::Tooling::XMake']]],
-  ['xrepopackagerepo_2',['XRepoPackageRepo',['../d7/df9/namespaceNuke_1_1Cola_1_1Tooling_1_1XMake.html#afef3ac4c1e6f1abffceeaf536657354c',1,'Nuke::Cola::Tooling::XMake']]]
+  ['xrepopackage_0',['XRepoPackage',['../db/dc2/namespaceNuka_1_1Cola_1_1Tooling_1_1XMake.html#a80b25103677710f7b028db88a514102d',1,'Nuka::Cola::Tooling::XMake']]],
+  ['xrepopackageartifact_1',['XRepoPackageArtifact',['../db/dc2/namespaceNuka_1_1Cola_1_1Tooling_1_1XMake.html#a26eb62b5dafbf1eedaef8b64c4458908',1,'Nuka::Cola::Tooling::XMake']]],
+  ['xrepopackagerepo_2',['XRepoPackageRepo',['../db/dc2/namespaceNuka_1_1Cola_1_1Tooling_1_1XMake.html#a9a109d011fb3fb091c50a0428c8875d7',1,'Nuka::Cola::Tooling::XMake']]]
 ];

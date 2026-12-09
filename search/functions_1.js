@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['buildcontext_0',['BuildContext',['../df/d39/namespaceNuke_1_1Cola_1_1BuildPlugins.html#a02d1dc6f097f78d950b8c273413802bb',1,'Nuke::Cola::BuildPlugins']]]
+  ['buildcontext_0',['BuildContext',['../d0/d1f/namespaceNuka_1_1Cola_1_1BuildPlugins.html#a7b698145fac435368d796c681297d805',1,'Nuka::Cola::BuildPlugins']]]
 ];

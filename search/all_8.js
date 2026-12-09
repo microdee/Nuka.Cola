@@ -1,14 +1,14 @@
 var searchData=
 [
   ['legal_0',['Legal',['../index.html#Legal',1,'']]],
-  ['licenseregion_1',['LicenseRegion',['../d5/df5/classNuke_1_1Cola_1_1LicenseRegion.html',1,'Nuke::Cola']]],
-  ['licenseregionstatic_2',['LicenseRegionStatic',['../dd/df3/classNuke_1_1Cola_1_1LicenseRegionStatic.html',1,'Nuke::Cola']]],
-  ['link_3',['Link',['../d9/dd3/classNuke_1_1Cola_1_1FolderComposition_1_1ExportManifest.html#ad779b9209e57416e0b9136754756079d',1,'Nuke::Cola::FolderComposition::ExportManifest']]],
-  ['linkedby_4',['LinkedBy',['../d7/dfa/classNuke_1_1Cola_1_1PathExtensions.html#adfbbdf7a61a698aeda95ee1d114eff10',1,'Nuke::Cola::PathExtensions']]],
-  ['linkedbydirectory_5',['LinkedByDirectory',['../d7/dfa/classNuke_1_1Cola_1_1PathExtensions.html#acf7e54eb0660504d5e5a3b2b3f6f04c0',1,'Nuke::Cola::PathExtensions']]],
-  ['linkedbyfile_6',['LinkedByFile',['../d7/dfa/classNuke_1_1Cola_1_1PathExtensions.html#ab9a4b52ebf29286b210843d865636d27',1,'Nuke::Cola::PathExtensions']]],
-  ['linkedbyorcopyto_7',['LinkedByOrCopyTo',['../d7/dfa/classNuke_1_1Cola_1_1PathExtensions.html#a206e74f801647c3551066d206d4c593f',1,'Nuke::Cola::PathExtensions']]],
-  ['links_8',['Links',['../d7/dfa/classNuke_1_1Cola_1_1PathExtensions.html#a74c8f9bed2348e69be3ead168940d604',1,'Nuke::Cola::PathExtensions']]],
-  ['linksdirectory_9',['LinksDirectory',['../d7/dfa/classNuke_1_1Cola_1_1PathExtensions.html#ab689be4922e342ceba626ac8475e0f2f',1,'Nuke::Cola::PathExtensions']]],
-  ['linksfile_10',['LinksFile',['../d7/dfa/classNuke_1_1Cola_1_1PathExtensions.html#aace82c6e38aae9aff36242d6f118d6c2',1,'Nuke::Cola::PathExtensions']]]
+  ['licenseregion_1',['LicenseRegion',['../d2/d1b/classNuka_1_1Cola_1_1LicenseRegion.html',1,'Nuka::Cola']]],
+  ['licenseregionstatic_2',['LicenseRegionStatic',['../d8/db1/classNuka_1_1Cola_1_1LicenseRegionStatic.html',1,'Nuka::Cola']]],
+  ['link_3',['Link',['../da/deb/classNuka_1_1Cola_1_1FolderComposition_1_1ExportManifest.html#a069427575e9c7b2a17f237893f9dedf9',1,'Nuka::Cola::FolderComposition::ExportManifest']]],
+  ['linkedby_4',['LinkedBy',['../da/d58/classNuka_1_1Cola_1_1PathExtensions.html#a79105fae861727ff1605c68ffe098c2d',1,'Nuka::Cola::PathExtensions']]],
+  ['linkedbydirectory_5',['LinkedByDirectory',['../da/d58/classNuka_1_1Cola_1_1PathExtensions.html#af44113ffcc182268b96bf052fcdd70ff',1,'Nuka::Cola::PathExtensions']]],
+  ['linkedbyfile_6',['LinkedByFile',['../da/d58/classNuka_1_1Cola_1_1PathExtensions.html#ad903fe2aeb4477699dda7107c1fcae55',1,'Nuka::Cola::PathExtensions']]],
+  ['linkedbyorcopyto_7',['LinkedByOrCopyTo',['../da/d58/classNuka_1_1Cola_1_1PathExtensions.html#af2652daa8ffc0b4d1a513abb890a34d4',1,'Nuka::Cola::PathExtensions']]],
+  ['links_8',['Links',['../da/d58/classNuka_1_1Cola_1_1PathExtensions.html#ad2480c27f4e5e7f009d9f6e7569b493f',1,'Nuka::Cola::PathExtensions']]],
+  ['linksdirectory_9',['LinksDirectory',['../da/d58/classNuka_1_1Cola_1_1PathExtensions.html#adbad86c8bd725f2a2f4bf3f8f1e45657',1,'Nuka::Cola::PathExtensions']]],
+  ['linksfile_10',['LinksFile',['../da/d58/classNuka_1_1Cola_1_1PathExtensions.html#aa83687ab1a0d68335ae2080394417725',1,'Nuka::Cola::PathExtensions']]]
 ];
