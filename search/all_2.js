@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['c_20project_20plugins_0',['Nuke.csproj C# project plugins',['../de/d4b/BuildPlugins.html#autotoc_md2',1,'']]],
-  ['c_20script_20plugins_1',['nuke.csx C# script plugins',['../de/d4b/BuildPlugins.html#autotoc_md1',1,'']]],
+  ['c_20project_20plugins_0',['Fallout.csproj C# project plugins',['../de/d4b/BuildPlugins.html#autotoc_md2',1,'']]],
+  ['c_20script_20plugins_1',['fallout.csx C# script plugins',['../de/d4b/BuildPlugins.html#autotoc_md1',1,'']]],
   ['closeinput_2',['CloseInput',['../dd/d4d/classNuka_1_1Cola_1_1Tooling_1_1ToolCola.html#a4cb8493f93e7085cfbacba5d46ecd698',1,'Nuka::Cola::Tooling::ToolCola']]],
   ['cmake_3',['CMake',['../d9/d67/classNuka_1_1Cola_1_1Tooling_1_1CMakeTasks.html#ad2fa6563f92361bf0577e6e67af60c86',1,'Nuka.Cola.Tooling.CMakeTasks.CMake'],['../d7/dd8/ToolSupport.html#autotoc_md11',1,'CMake']]],
   ['cmaketasks_4',['CMakeTasks',['../d9/d67/classNuka_1_1Cola_1_1Tooling_1_1CMakeTasks.html',1,'Nuka::Cola::Tooling']]],
@@ -15,7 +15,7 @@ var searchData=
   ['csharplicensecommenttemplate_12',['CSharpLicenseCommentTemplate',['../de/d08/classNuka_1_1Cola_1_1CSharpLicenseCommentTemplate.html',1,'Nuka::Cola']]],
   ['csharpscriptplugin_13',['CSharpScriptPlugin',['../df/d17/classNuka_1_1Cola_1_1BuildPlugins_1_1CSharpScriptPlugin.html',1,'Nuka::Cola::BuildPlugins']]],
   ['csharpscriptpluginprovider_14',['CSharpScriptPluginProvider',['../df/dbc/classNuka_1_1Cola_1_1BuildPlugins_1_1CSharpScriptPluginProvider.html',1,'Nuka::Cola::BuildPlugins']]],
-  ['csproj_20c_20project_20plugins_15',['Nuke.csproj C# project plugins',['../de/d4b/BuildPlugins.html#autotoc_md2',1,'']]],
-  ['csx_20c_20script_20plugins_16',['nuke.csx C# script plugins',['../de/d4b/BuildPlugins.html#autotoc_md1',1,'']]],
+  ['csproj_20c_20project_20plugins_15',['Fallout.csproj C# project plugins',['../de/d4b/BuildPlugins.html#autotoc_md2',1,'']]],
+  ['csx_20c_20script_20plugins_16',['fallout.csx C# script plugins',['../de/d4b/BuildPlugins.html#autotoc_md1',1,'']]],
   ['currentenvironment_17',['CurrentEnvironment',['../dd/d4d/classNuka_1_1Cola_1_1Tooling_1_1ToolCola.html#a062c7ad684c7a87029bcfecc45e27c3d',1,'Nuka::Cola::Tooling::ToolCola']]]
 ];

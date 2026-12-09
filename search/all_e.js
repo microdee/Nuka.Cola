@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['script_20plugins_0',['nuke.csx C# script plugins',['../de/d4b/BuildPlugins.html#autotoc_md1',1,'']]],
+  ['script_20plugins_0',['fallout.csx C# script plugins',['../de/d4b/BuildPlugins.html#autotoc_md1',1,'']]],
   ['scriptfolder_1',['ScriptFolder',['../dc/d19/classNuka_1_1Cola_1_1FalloutBuildExtensions.html#a10e87e189d1d2dbf7c1f4d615dc94e5f',1,'Nuka::Cola::FalloutBuildExtensions']]],
   ['searchdirectories_2',['SearchDirectories',['../d9/d4f/classNuka_1_1Cola_1_1Search_1_1SearchFileSystem.html#acc8ad866adbe89ee5740b58d41783ceb',1,'Nuka::Cola::Search::SearchFileSystem']]],
   ['searchfiles_3',['SearchFiles',['../d9/d4f/classNuka_1_1Cola_1_1Search_1_1SearchFileSystem.html#acc7385129d3de29d098c604f02385e1f',1,'Nuka::Cola::Search::SearchFileSystem']]],

@@ -9,7 +9,5 @@ var searchData=
   ['nuka_3a_3acola_3a_3asearch_6',['Search',['../d3/de1/namespaceNuka_1_1Cola_1_1Search.html',1,'Nuka::Cola']]],
   ['nuka_3a_3acola_3a_3atooling_7',['Tooling',['../d2/db2/namespaceNuka_1_1Cola_1_1Tooling.html',1,'Nuka::Cola']]],
   ['nuka_3a_3acola_3a_3atooling_3a_3axmake_8',['XMake',['../db/dc2/namespaceNuka_1_1Cola_1_1Tooling_1_1XMake.html',1,'Nuka::Cola::Tooling']]],
-  ['nuke_20csproj_20c_20project_20plugins_9',['Nuke.csproj C# project plugins',['../de/d4b/BuildPlugins.html#autotoc_md2',1,'']]],
-  ['nuke_20csx_20c_20script_20plugins_10',['nuke.csx C# script plugins',['../de/d4b/BuildPlugins.html#autotoc_md1',1,'']]],
-  ['nukeglobbing_11',['NukeGlobbing',['../d7/d7f/classNuka_1_1Cola_1_1Search_1_1NukeGlobbing.html',1,'Nuka::Cola::Search']]]
+  ['nukeglobbing_9',['NukeGlobbing',['../d7/d7f/classNuka_1_1Cola_1_1Search_1_1NukeGlobbing.html',1,'Nuka::Cola::Search']]]
 ];

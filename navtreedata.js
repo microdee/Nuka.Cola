@@ -28,8 +28,8 @@ var NAVTREE =
     [ "Legal", "index.html#Legal", null ],
     [ "Build Plugins", "de/d4b/BuildPlugins.html", [
       [ "ImplicitBuildInterface plugins", "de/d4b/BuildPlugins.html#autotoc_md0", null ],
-      [ "nuke.csx C# script plugins", "de/d4b/BuildPlugins.html#autotoc_md1", null ],
-      [ "Nuke.csproj C# project plugins", "de/d4b/BuildPlugins.html#autotoc_md2", null ],
+      [ "fallout.csx C# script plugins", "de/d4b/BuildPlugins.html#autotoc_md1", null ],
+      [ "Fallout.csproj C# project plugins", "de/d4b/BuildPlugins.html#autotoc_md2", null ],
       [ "Disable re-discovering plugins", "de/d4b/BuildPlugins.html#autotoc_md3", null ]
     ] ],
     [ "Folder Composition", "da/d82/FolderComposition.html", [

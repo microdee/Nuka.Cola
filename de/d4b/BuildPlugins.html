@@ -121,10 +121,10 @@ $(function(){initNavTree('de/d4b/BuildPlugins.html','../../'); initResizable(tru
     <a href="#autotoc_md0">ImplicitBuildInterface plugins</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md1">nuke.csx C# script plugins</a>
+    <a href="#autotoc_md1">fallout.csx C# script plugins</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md2">Nuke.csproj C# project plugins</a>
+    <a href="#autotoc_md2">Fallout.csproj C# project plugins</a>
   </li>
   <li class="level1">
     <a href="#autotoc_md3">Disable re-discovering plugins</a>
@@ -132,15 +132,15 @@ $(function(){initNavTree('de/d4b/BuildPlugins.html','../../'); initResizable(tru
 </ul>
 </div>
 <div class="textblock"><p><a class="anchor" id="md_Manual_2BuildPlugins"></a></p>
-<p>Build plugins for Nuke is a way to implicitly share build tasks which the main build tool can pick up automatically from anywhere within the project. For components which are independent of each-other but they don't individually make a complete project, like a composition of those are expressing the resulting piece of software, it might not make sense for them to have independent full fledged Nuke context for each of them. For these scenarios <a class="el" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a> provides a way to discover C# scripts or C# projects following a specific convention anywhere inside the subfolders of the project (recursively). These plugins can be then just distributed and re-used along these components.</p>
+<p>Build plugins for Fallout is a way to implicitly share build tasks which the main build tool can pick up automatically from anywhere within the project. For components which are independent of each-other but they don't individually make a complete project, like a composition of those are expressing the resulting piece of software, it might not make sense for them to have independent full fledged Fallout context for each of them. For these scenarios <a class="el" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a> provides a way to discover C# scripts or C# projects following a specific convention anywhere inside the subfolders of the project (recursively). These plugins can be then just distributed and re-used along these components.</p>
 <details >
 <summary >
 Practical justification / reasoning / motivation</summary>
 <p></p>
-<p>This is originally developed for Unreal plugins where the main project's Nuke scripts or the pre-built independently distributed build-tools shouldn't explicitly know about the plugin composition of the project they need to work on in runtime. Unreal, or other non-dotnet project models might not have the capacity or cultural acceptance to rely on a Nuget infrastructure to distribute build scripts of these independent software components, which then could be referenced by the main project. Even if that would be plausable it would still take uncomfortable extra boilerplate for each of these software components. In case of a pre-built build tool based on a Nuke build script, this is the only way I know of to have dynamically composable software component specific build scripts considered.</p>
+<p>This is originally developed for Unreal plugins where the main project's Fallout scripts or the pre-built independently distributed build-tools shouldn't explicitly know about the plugin composition of the project they need to work on in runtime. Unreal, or other non-dotnet project models might not have the capacity or cultural acceptance to rely on a Nuget infrastructure to distribute build scripts of these independent software components, which then could be referenced by the main project. Even if that would be plausable it would still take uncomfortable extra boilerplate for each of these software components. In case of a pre-built build tool based on a Fallout build script, this is the only way I know of to have dynamically composable software component specific build scripts considered.</p>
 <p></p>
 </details>
-<p>Build plugins are discovered before the main entry point of Nuke, if the developer uses</p>
+<p>Build plugins are discovered before the main entry point of Fallout, if the developer uses</p>
 <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keywordtype">int</span> Main () =&gt; Plugins.Execute&lt;Build&gt;(Execute);</div>
 </div><!-- fragment --><details >
 <summary >
@@ -151,34 +151,35 @@ instead of the traditional</summary>
 </details>
 <dl class="section note"><dt>Note</dt><dd><ul>
 <li>Your main Build class needs to be <code>public</code> for this to work.</li>
-<li>Currently it is not yet implemented to support an explicit default target, so when Nuke is executed without arguments, it will just print the help text.</li>
+<li>Currently it is not yet implemented to support an explicit default target, so when Fallout is executed without arguments, it will just print the help text.</li>
 </ul>
 </dd></dl>
 <p>The following kinds of plugins discovered this way:</p>
 <ul>
-<li><code>*.nuke.csx</code> standalone C# script files.</li>
-<li><code>*.Nuke.csproj</code> named C# projects.</li>
+<li><code>*.Fallout.csx</code> standalone C# script files.</li>
+<li><code>*.Fallout.csproj</code> named C# projects.</li>
 <li><code>[ImplicitBuildInterface]</code> tagged interfaces in the main build.</li>
 </ul>
-<p>Scripts are better when there's a single file with few targets which don't need to interact with the main build class, projects are better for more elaborate scenarios and <code>[ImplicitBuildInterface]</code> can be used when <code>&lt;Compile Include="../**/*.nuke.cs" /&gt;</code> is specified for the build project.</p>
-<p>In all cases build interfaces inheriting <code>IFalloutBuild</code> are picked up and their targets and parameters are added to the final Nuke build class. <a href="https://nuke.build/docs/sharing/build-components/">Read more about Nuke build interfaces</a> (or "Build Components" as they call it). Targets of Plugins have complete freedom to interact with the entire build graph, especially when the build graph is expressed first in a Nuget package library (like <a href="https://github.com/microdee/Nuke.Unreal">Nuke.Unreal</a> already gives Unreal plugins a lot to work with).</p>
+<p>Scripts are better when there's a single file with few targets which don't need to interact with the main build class, projects are better for more elaborate scenarios and <code>[ImplicitBuildInterface]</code> can be used when <code>&lt;Compile Include="../**/*.fallout.cs" /&gt;</code> is specified for the build project.</p>
+<p>In all cases build interfaces inheriting <code>IFalloutBuild</code> are picked up and their targets and parameters are added to the final Fallout build class. <a href="https://docs.fallout.build/docs/sharing/build-components/">Read more about Fallout build interfaces</a> (or "Build Components" as they call it). Targets of Plugins have complete freedom to interact with the entire build graph, especially when the build graph is expressed first in a Nuget package library (like <a href="https://github.com/microdee/Nuclear">Nuclear</a> already gives Unreal plugins a lot to work with).</p>
 <h1><a class="anchor" id="autotoc_md0"></a>
 ImplicitBuildInterface plugins</h1>
 <p>This is simply an interface defined in your main build project. It may not seem very useful until one factors in the following addition to your build csproj:</p>
 <div class="fragment"><div class="line">&lt;<span class="keywordtype">ItemGroup</span>&gt;</div>
-<div class="line">  &lt;<span class="keywordtype">Compile</span> <span class="keyword">Include</span>=<span class="stringliteral">&quot;../**/*.nuke.cs&quot;</span> /&gt;</div>
+<div class="line">  &lt;<span class="keywordtype">Compile</span> <span class="keyword">Include</span>=<span class="stringliteral">&quot;../**/*.fallout.cs&quot;</span> /&gt;</div>
+<div class="line">  &lt;<span class="keywordtype">Compile</span> <span class="keyword">Include</span>=<span class="stringliteral">&quot;../**/*.nuke.cs&quot;</span> /&gt; <span class="comment">&lt;!-- backwards compatibility with Nuke --&gt;</span></div>
 <div class="line">&lt;/<span class="keywordtype">ItemGroup</span>&gt;</div>
-</div><!-- fragment --><p>This means that without any further configuration one can put <code>.nuke.cs</code> files anywhere in their project and write scripts in the context of their placement. This is the easiest to configure method requiring the least bboilerplate but obviously it doesn't work on pre-built nuke build-tools.</p>
+</div><!-- fragment --><p>This means that without any further configuration one can put <code>.fallout.cs</code> files anywhere in their project and write scripts in the context of their placement. This is the easiest to configure method requiring the least bboilerplate but obviously it doesn't work on pre-built Fallout build-tools.</p>
 <details >
 <summary >
 except...</summary>
 <p></p>
-<p>if one creates a <code>csproj</code> based build plugin which sole purpose is to include source files that way. In that case the prebuilt build tool can discover <code>.nuke.cs</code> files provided when compiling the <code>csproj</code> plugin.</p>
+<p>if one creates a <code>csproj</code> based build plugin which sole purpose is to include source files that way. In that case the prebuilt build tool can discover <code>.fallout.cs</code> files provided when compiling the <code>csproj</code> plugin.</p>
 <p></p>
 </details>
 <p>Example:</p>
 <div class="fragment"><div class="line"><span class="keyword">using </span>Fallout.Common;</div>
-<div class="line"><span class="keyword">using </span>Nuke.Unreal;</div>
+<div class="line"><span class="keyword">using </span>Nuclear;</div>
 <div class="line"><span class="keyword">using </span><a class="code hl_namespace" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a>;</div>
 <div class="line"><span class="keyword">using </span>Serilog;</div>
 <div class="line"> </div>
@@ -198,7 +199,7 @@ except...</summary>
 Open for detailed explanation:</summary>
 <p></p>
 <div class="fragment"><div class="line"><span class="keyword">using </span>Fallout.Common;</div>
-<div class="line"><span class="keyword">using </span>Nuke.Unreal;</div>
+<div class="line"><span class="keyword">using </span>Nuclear;</div>
 <div class="line"><span class="keyword">using </span><a class="code hl_namespace" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a>;</div>
 <div class="line"><span class="keyword">using </span>Serilog;</div>
 <div class="line"> </div>
@@ -209,7 +210,7 @@ Open for detailed explanation:</summary>
 <div class="line"><span class="keyword">public</span> <span class="keyword">interface </span>IExtraTargets : IFalloutBuild</div>
 <div class="line">{</div>
 <div class="line">    <span class="comment">// Define your targets or parameters freely and connect them with the build graph</span></div>
-<div class="line">    <span class="comment">// OR the developer can explicitly call them with `nuke test-plugin` in this case</span></div>
+<div class="line">    <span class="comment">// OR the developer can explicitly call them with `fallout test-plugin` in this case</span></div>
 <div class="line">    Target TestPlugin =&gt; _ =&gt; _</div>
 <div class="line"> </div>
 <div class="line">        <span class="comment">// Automatically run this target before the Generate target is invoked.</span></div>
@@ -224,16 +225,16 @@ Open for detailed explanation:</summary>
 <div class="line">            Log.Information($<span class="stringliteral">&quot;Hello from folder {this.ScriptFolder()}&quot;</span>);</div>
 <div class="line">        });</div>
 <div class="line">}</div>
-</div><!-- fragment --><p><a href="https://nuke.build/docs/fundamentals/targets/">Read more about target definitions in NUKE.</a></p>
+</div><!-- fragment --><p><a href="https://docs.fallout.build/docs/fundamentals/targets/">Read more about target definitions in NUKE.</a></p>
 <p></p>
 </details>
 <h1><a class="anchor" id="autotoc_md1"></a>
-nuke.csx C# script plugins</h1>
+fallout.csx C# script plugins</h1>
 <p>Example:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#r &quot;nuget: md.Nuke.Unreal, 2.0.5&quot;</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#r &quot;nuget: md.Nuclear, 2.0.5&quot;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using </span>Fallout.Common;</div>
-<div class="line"><span class="keyword">using </span>Nuke.Unreal;</div>
+<div class="line"><span class="keyword">using </span>Nuclear;</div>
 <div class="line"><span class="keyword">using </span>Serilog;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">public</span> <span class="keyword">interface </span>IExtraTargets : IFalloutBuild</div>
@@ -249,10 +250,10 @@ nuke.csx C# script plugins</h1>
 <summary >
 Open for detailed explanation:</summary>
 <p></p>
-<div class="fragment"><div class="line"><span class="preprocessor">#r &quot;nuget: md.Nuke.Unreal, 2.0.5&quot;</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#r &quot;nuget: md.Nuclear, 2.0.5&quot;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using </span>Fallout.Common;</div>
-<div class="line"><span class="keyword">using </span>Nuke.Unreal;</div>
+<div class="line"><span class="keyword">using </span>Nuclear;</div>
 <div class="line"><span class="keyword">using </span>Serilog;</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// The build component interface should only declare members with default implementations</span></div>
@@ -260,7 +261,7 @@ Open for detailed explanation:</summary>
 <div class="line"><span class="keyword">public</span> <span class="keyword">interface </span>IExtraTargets : IFalloutBuild</div>
 <div class="line">{</div>
 <div class="line">    <span class="comment">// Define your targets or parameters freely and connect them with the build graph</span></div>
-<div class="line">    <span class="comment">// OR the developer can explicitly call them with `nuke test-plugin` in this case</span></div>
+<div class="line">    <span class="comment">// OR the developer can explicitly call them with `fallout test-plugin` in this case</span></div>
 <div class="line">    Target TestPlugin =&gt; _ =&gt; _</div>
 <div class="line"> </div>
 <div class="line">        <span class="comment">// Automatically run this target before the Generate target is invoked.</span></div>
@@ -275,24 +276,23 @@ Open for detailed explanation:</summary>
 <div class="line">            Log.Information($<span class="stringliteral">&quot;Hello from folder {this.ScriptFolder()}&quot;</span>);</div>
 <div class="line">        });</div>
 <div class="line">}</div>
-</div><!-- fragment --><p><a href="https://nuke.build/docs/fundamentals/targets/">Read more about target definitions in NUKE.</a></p>
+</div><!-- fragment --><p><a href="https://docs.fallout.build/docs/fundamentals/targets/">Read more about target definitions in NUKE.</a></p>
 <p></p>
 </details>
-<p>You can put a <code>*.nuke.csx</code> file anywhere and it will be picked up as a Build Plugin. <code><a class="el" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a></code> will also configure VSCode for C# scripts auto-completion support as common courtasy. In order for VSCode to pick up nuget references use <code>.NET: Restart Language Server</code> via the command palette (or <code>Omnisharp: Restart OmniSharp</code> in case that fallback is used). Debugging plugins require you to modify <code>.vscode/launch.json</code> and run the desired targets/parameters as startup. Mutliple scripts with the same name in different folders can co-exist as long as they define unique interface names.</p>
+<p>You can put a <code>*.fallout.csx</code> file anywhere and it will be picked up as a Build Plugin. <code><a class="el" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a></code> will also configure VSCode for C# scripts auto-completion support as common courtasy. In order for VSCode to pick up nuget references use <code>.NET: Restart Language Server</code> via the command palette (or <code>Omnisharp: Restart OmniSharp</code> in case that fallback is used). Debugging plugins require you to modify <code>.vscode/launch.json</code> and run the desired targets/parameters as startup. Mutliple scripts with the same name in different folders can co-exist as long as they define unique interface names.</p>
 <h1><a class="anchor" id="autotoc_md2"></a>
-Nuke.csproj C# project plugins</h1>
-<p>You can put a <code>*.Nuke.csproj</code> named project anywhere and the build script using <code><a class="el" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a></code> will pick it up. Simplest way to do it is via dotnet command line:</p>
-<div class="fragment"><div class="line">&gt; dotnet new classlib --name MyPlugin.Nuke</div>
+Fallout.csproj C# project plugins</h1>
+<p>You can put a <code>*.Fallout.csproj</code> named project anywhere and the build script using <code><a class="el" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a></code> will pick it up. Simplest way to do it is via dotnet command line:</p>
+<div class="fragment"><div class="line">&gt; dotnet new classlib --name MyPlugin.Fallout</div>
 </div><!-- fragment --><p>then add <code><a class="el" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a></code> Nuget package (and your own project's specific shared build components):</p>
-<div class="fragment"><div class="line">&gt; cd .\MyPlugin.Nuke</div>
+<div class="fragment"><div class="line">&gt; cd .\MyPlugin.Fallout</div>
 <div class="line">&gt; dotnet package add Nuka.Cola</div>
 </div><!-- fragment --><p>and then you can proceed as with any other dotnet class library.</p>
 <dl class="section note"><dt>Note</dt><dd>Unlike scripts, each C# project build plugin needs to be named uniquely in one project.</dd></dl>
 <h1><a class="anchor" id="autotoc_md3"></a>
 Disable re-discovering plugins</h1>
-<p>Building plugins can take a long time, and if nuke is run repeatedly this can get worse pretty quickly. For this reason if <code>REUSE_COMPILED</code> environment variable is set to 1 or <code>--ReuseCompiled</code> is present in command line arguments, plugins are only re-built / re-discovered the first time they're needed. Consecutive runs assume that nothing is changed.</p>
-<p>This is useful for CI runs or when nuke is run frequently locally.</p>
-<p>As an extra <a class="el" href="../../d8/d86/namespaceNuka_1_1Cola.html">Nuka.Cola</a> provides <code>build.ps1</code> / <code>build.sh</code> entry points which also respect these indicators, so they can skip directly to executing the build without going through all the checks and preparations. </p>
+<p>Building plugins can take a long time, and if fallout is run repeatedly this can get worse pretty quickly. For this reason if <code>REUSE_COMPILED</code> environment variable is set to 1 or <code>--ReuseCompiled</code> is present in command line arguments, plugins are only re-built / re-discovered the first time they're needed. Consecutive runs assume that nothing is changed.</p>
+<p>This is useful for CI runs or when fallout is run frequently locally. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

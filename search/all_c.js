@@ -6,11 +6,11 @@ var searchData=
   ['pipe_3',['Pipe',['../dd/d4d/classNuka_1_1Cola_1_1Tooling_1_1ToolCola.html#af9cf4fab12dd8e9bd53382e6171490e8',1,'Nuka::Cola::Tooling::ToolCola']]],
   ['piping_4',['Standard Input / Piping',['../d0/d79/ToolExtensions.html#autotoc_md9',1,'']]],
   ['plugins_5',['Plugins',['../de/d4b/BuildPlugins.html',1,'Build Plugins'],['../d3/d59/classNuka_1_1Cola_1_1BuildPlugins_1_1Plugins.html',1,'Nuka.Cola.BuildPlugins.Plugins']]],
-  ['plugins_6',['plugins',['../de/d4b/BuildPlugins.html#autotoc_md3',1,'Disable re-discovering plugins'],['../de/d4b/BuildPlugins.html#autotoc_md0',1,'ImplicitBuildInterface plugins'],['../de/d4b/BuildPlugins.html#autotoc_md2',1,'Nuke.csproj C# project plugins'],['../de/d4b/BuildPlugins.html#autotoc_md1',1,'nuke.csx C# script plugins']]],
+  ['plugins_6',['plugins',['../de/d4b/BuildPlugins.html#autotoc_md3',1,'Disable re-discovering plugins'],['../de/d4b/BuildPlugins.html#autotoc_md2',1,'Fallout.csproj C# project plugins'],['../de/d4b/BuildPlugins.html#autotoc_md1',1,'fallout.csx C# script plugins'],['../de/d4b/BuildPlugins.html#autotoc_md0',1,'ImplicitBuildInterface plugins']]],
   ['prependnonempty_7',['PrependNonEmpty',['../d5/de2/classNuka_1_1Cola_1_1TextExtensions.html#a1dcc91d22d1fddcdd8ee76bf704893b2',1,'Nuka::Cola::TextExtensions']]],
   ['processargument_8',['ProcessArgument',['../d3/d62/classNuka_1_1Cola_1_1Arguments.html#a37d1b0166d47f00d9d94c42b2c7821d8',1,'Nuka::Cola::Arguments']]],
   ['processcontent_9',['ProcessContent',['../de/d2c/classNuka_1_1Cola_1_1FolderComposition_1_1FileOrDirectory.html#aaa69caf52f142911024835dc64b10f4e',1,'Nuka::Cola::FolderComposition::FileOrDirectory']]],
-  ['project_20plugins_10',['Nuke.csproj C# project plugins',['../de/d4b/BuildPlugins.html#autotoc_md2',1,'']]],
+  ['project_20plugins_10',['Fallout.csproj C# project plugins',['../de/d4b/BuildPlugins.html#autotoc_md2',1,'']]],
   ['propagatetoolexecution_11',['PropagateToolExecution',['../d2/db2/namespaceNuka_1_1Cola_1_1Tooling.html#a90b4c2cb524ded1bec4abf760b281df1',1,'Nuka::Cola::Tooling']]],
   ['propagatetoolexexecution_12',['PropagateToolExExecution',['../d2/db2/namespaceNuka_1_1Cola_1_1Tooling.html#aabfd18701bdb02f3431296dad9f063c3',1,'Nuka::Cola::Tooling']]],
   ['pythontasks_13',['PythonTasks',['../d6/dbb/classNuka_1_1Cola_1_1Tooling_1_1PythonTasks.html',1,'Nuka::Cola::Tooling']]]
