@@ -1,4 +1,7 @@
-﻿namespace MyProjectPlugin.Nuke;
+﻿using Fallout.Common;
+using Serilog;
+
+namespace MyProjectPlugin.Nuke;
 
 public interface ITargetsFromProject : IFalloutBuild
 {
