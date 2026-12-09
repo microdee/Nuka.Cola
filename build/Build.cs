@@ -1,87 +1,56 @@
-using System.Linq;
-using Nuke.Cola;
-using Nuke.Common;
-using Nuke.Common.ProjectModel;
-using Nuke.Common.Tools.DotNet;
-using Nuke.Common.Tools.GitVersion;
+using Fallout.Common;
+using Fallout.Common.Tools.GitVersion;
 using Serilog;
-using static Nuke.Common.Tools.DotNet.DotNetTasks;
+using Fallout.Components;
+using System.Collections.Generic;
+using Fallout.Solutions;
+using Fallout.Common.Tools.TestCloud;
+using Fallout.Common.IO;
 
-public class Build : NukeBuild, IPublishNugets
+public class Build
+    : FalloutBuild
+    , IPublish
+    , IHasGitVersion
+    , IHasGitRepository
 {
     public static int Main() => Execute<Build>();
     protected override void OnBuildCreated() => NoLogo = true;
-
-    [Solution]
-    readonly Solution Solution;
-    
-    [GitVersion]
-    readonly GitVersion GitVersion;
-    
-    ProjectRecord MainProject => new (Solution.GetProject("md.Nuke.Cola") , true);
-
-    [Parameter("Configuration to build - Default is 'Debug' (local) or 'Release' (server)")]
-    readonly Configuration Configuration = IsLocalBuild ? Configuration.Debug : Configuration.Release;
-    
-    [Parameter]
-    string[] NugetApiKeys;
-
-    [Parameter]
-    NuGetPublishTarget[] PublishTo = [ IsLocalBuild ? NuGetPublishTarget.Github : NuGetPublishTarget.NugetOrg ];
-    
-    public string VersionForNuget => GitVersion.NuGetVersion;
-
-    public ProjectRecord[] PublishProjects => [ MainProject ];
-
-    public NugetSource[] NugetSources => [..
-        NugetSource.CombineFrom(
-            [.. PublishTo.Select(p => p.Source)],
-            NugetApiKeys
-        )
-    ];
 
     Target Info => _ => _
         .Description("Print information about the current state of the environment")
         .Executes(() =>
         {
-            Log.Information("GitVersion: {0}", GitVersion.FullSemVer);
-            Log.Information("NugetVersion: {0}", GitVersion.NuGetVersion);
-            Log.Information("NugetVersionV2: {0}", GitVersion.NuGetVersionV2);
-            foreach(var project in PublishProjects)
-            {
-                Log.Information(project.Project.Name);
-            }
-        });
+            Log.Information("GitVersion: {0}", (this as IHasGitVersion).Versioning.FullSemVer);
+            Log.Information("NugetVersion: {0}", (this as IHasGitVersion).Versioning.NuGetVersion);
+            Log.Information("NugetVersionV2: {0}", (this as IHasGitVersion).Versioning.NuGetVersionV2);
+        })
+    ;
 
-    Target Restore => _ => _
+    public IEnumerable<AbsolutePath> PushPackageFiles => [
+        (this as IPack).PackagesDirectory / "Nuka.Cola.nupkg"
+    ];
+
+    [Secret, Parameter] string GithubNuGetApiKey;
+
+    public IEnumerable<PublishTarget> PublishTargets => [
+        new() {
+            Name = "NugetOrg",
+            Source = "https://api.nuget.org/v3/index.json",
+            ApiKey = (this as IPublish).NuGetApiKey
+        },
+        new() {
+            Name = "Github",
+            Source = "https://nuget.pkg.github.com/microdee/index.json",
+            ApiKey = GithubNuGetApiKey
+        },
+    ];
+
+    public IEnumerable<Project> TestProjects => [];
+
+    public Target Test => _ => _
         .Executes(() =>
         {
-            foreach(var project in PublishProjects)
-            {
-                DotNetRestore(s => s
-                    .SetProjectFile(project.Project)
-                );
-            }
-        });
-
-    Target Compile => _ => _
-        .DependsOn(Restore)
-        .DependentFor<IPublishNugets>(_ => _.PublishNuget)
-        .Executes(() =>
-        {
-            foreach(var (project, _) in PublishProjects)
-            {
-                var projectMsBuild = project.GetMSBuildProject();
-                projectMsBuild.SetProperty("Version", GitVersion.NuGetVersion);
-                projectMsBuild.Save();
-
-                DotNetBuild(s => s
-                    .SetNoRestore(true)
-                    .SetProjectFile(project)
-                    .SetConfiguration(Configuration)
-                    .SetVersion(GitVersion.NuGetVersion)
-                    .SetAssemblyVersion(GitVersion.MajorMinorPatch)
-                );
-            }
-        });
+            Log.Debug("Fallout test targets are disabled in this build");
+        })
+    ;
 }

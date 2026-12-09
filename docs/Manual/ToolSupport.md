@@ -2,7 +2,7 @@
 
 [TOC]
 
-Nuke.Cola comes with explicit support for some tools
+Nuka.Cola comes with explicit support for some tools
 
 ## XMake
 

@@ -1,15 +1,15 @@
-# Nuke.Cola {#mainpage}
+# Nuka.Cola {#mainpage}
 
 <div align="center">
 
-<img width="400px" src="nuke.cola.full.onLight.svg" alt="light-mode" />
-<img width="400px" src="nuke.cola.full.onDark.svg" alt="dark-mode" />
+<img width="400px" src="Nuka.Cola.full.onLight.svg" alt="light-mode" />
+<img width="400px" src="Nuka.Cola.full.onDark.svg" alt="dark-mode" />
 
 Utilities and extensions useful for any [Nuke](https://nuke.build) builds originally separated from Nuke.Unreal.
 
 &nbsp;
 
-**[Source code](https://github.com/microdee/md.Nuke.Cola)**
+**[Source code](https://github.com/microdee/Nuka.Cola)**
 
 </div>
 
@@ -25,7 +25,7 @@ Use the sidebar to read further details about them.
 
 ## Legal {#Legal}
 
-**Nuke.Cola** is distributed under MIT license:
+**Nuka.Cola** is distributed under MIT license:
 
 Copyright (c) 2021 David Mórász
 

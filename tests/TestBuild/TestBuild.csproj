@@ -11,11 +11,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="../**/*.nuke.cs" />
+    <Compile Include="../**/*.fallout.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\md.Nuke.Cola\md.Nuke.Cola.csproj" />
+    <ProjectReference Include="..\..\Nuka.Cola\Nuka.Cola.csproj" />
   </ItemGroup>
 
 </Project>

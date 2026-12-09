@@ -6,13 +6,13 @@
 
 Whenever the Nuke Tooling API gives you a Tool delegate it is a clean slate, meaning you need to provide it your arguments, environment variables, how one reacts to its output etc. With the intended usage once these parameters are given to the `Tool` delegate it immediately executes the tool it represents.
 
-However there are cases when multiple tasks with one tool requires a common set of arguments, environment variables or any other parameters `Tool` accepts. In such cases the API preferably would still provide a `Tool` delegate but the user of that API shouldn't need to repeat the boilerplate setup for that task involving the tool. The solution Nuke.Cola provides is the `With` extension method which allows to combine together the parameters `Tool` accepts but in multiple steps. See:
+However there are cases when multiple tasks with one tool requires a common set of arguments, environment variables or any other parameters `Tool` accepts. In such cases the API preferably would still provide a `Tool` delegate but the user of that API shouldn't need to repeat the boilerplate setup for that task involving the tool. The solution Nuka.Cola provides is the `With` extension method which allows to combine together the parameters `Tool` accepts but in multiple steps. See:
 
 ```CSharp
 public static Tool MyTool => ToolResolver.GetPathTool("my-tool");
 public static Tool MyToolMode => MyTool.With(arguments: "my-mode");
 public static Tool WithFoo(this Tool tool) => tool.WithEnvVar("FOO", "bar");
-public static Tool WithBins(this Tool tool) => tool.WithPathVar(NukeBuild.TemporaryDirectory / "tempBins");
+public static Tool WithBins(this Tool tool) => tool.WithPathVar(FalloutBuild.TemporaryDirectory / "tempBins");
 
 // ...
 

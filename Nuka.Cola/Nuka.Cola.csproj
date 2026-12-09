@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Nuka.Cola</RootNamespace>
+    <LangVersion>12</LangVersion>
+    <Version>2.4.5</Version>
+    <Authors>David Mórász</Authors>
+    <Company>mcro.de</Company>
+    <Description>Utilities for Fallout execution engine, including Tool argument propagation and Build Plugin discovery</Description>
+    <RepositoryUrl>https://github.com/microdee/Nuka.Cola.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://mcro.de/Nuka.Cola</PackageProjectUrl>
+    <PackageLicenseUrl>https://github.com/microdee/Nuka.Cola/blob/main/LICENSE</PackageLicenseUrl>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSource>true</IncludeSource>
+    <IncludeSymbols>true</IncludeSymbols>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Fallout.Common" Version="10.5.0" />
+    <PackageReference Include="Fallout.Utilities.Text.Yaml" Version="10.5.0" />
+    <PackageReference Include="Dotnet.Script.Core" Version="2.0.1" />
+    <PackageReference Include="EverythingSearchClient" Version="0.9.0.148" />
+    <PackageReference Include="Standart.Hash.xxHash" Version="4.0.5" />
+    <PackageReference Include="Scriban" Version="7.6.1" />
+  </ItemGroup>
+
+</Project>

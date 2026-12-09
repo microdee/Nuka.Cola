@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/TestBuild/TestBuild.csproj" />
+    <Project Path="tests/TestProgram/TestProgram.csproj" />
+    <Project Path="tests/Plugins/MyProjectPlugin.Fallout.csproj" />
+  </Folder>
+  <Project Path="build/_build.csproj">
+    <Build Project="false" />
+  </Project>
+  <Project Path="Nuka.Cola/Nuka.Cola.csproj" />
+</Solution>

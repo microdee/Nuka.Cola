@@ -1,11 +1,11 @@
 <div align="center">
 
-<img width="400px" src="docs/Images/nuke.cola.text.onLight.svg#gh-light-mode-only" />
-<img width="400px" src="docs/Images/nuke.cola.text.onDark.svg#gh-dark-mode-only" />
+<img width="400px" src="docs/Images/Nuka.Cola.text.onLight.svg#gh-light-mode-only" />
+<img width="400px" src="docs/Images/Nuka.Cola.text.onDark.svg#gh-dark-mode-only" />
 
-Utilities and extensions useful for any Nuke builds originally separated from Nuke.Unreal.
+Utilities and extensions useful for any Fallout builds.
 
-### [Documentation](https://mcro.de/md.Nuke.Cola)
+### [Documentation](https://mcro.de/Nuka.Cola)
 
 </div>
 
@@ -13,13 +13,13 @@ Name comes from Nuka Cola of the Fallout franchise.
 
 Highlighted features:
 
-* [Automatically discovered build-plugins](https://mcro.de/md.Nuke.Cola/de/d4b/BuildPlugins.html)
-* [Declarative folder-to-folder mapping (Folder composition)](https://mcro.de/md.Nuke.Cola/da/d82/FolderComposition.html)
-* [Extensions for the `Tool` delegate](https://mcro.de/md.Nuke.Cola/d0/d79/ToolExtensions.html)
+* [Automatically discovered build-plugins](https://mcro.de/Nuka.Cola/de/d4b/BuildPlugins.html)
+* [Declarative folder-to-folder mapping (Folder composition)](https://mcro.de/Nuka.Cola/da/d82/FolderComposition.html)
+* [Extensions for the `Tool` delegate](https://mcro.de/Nuka.Cola/d0/d79/ToolExtensions.html)
 
 ### This README file is now deprecated
 > [!IMPORTANT]
-> Documentation is migrated over to https://mcro.de/md.Nuke.Cola which is nicer than this readme file. This README is now deprecated and won't be updated. However external links may direct to this README file. For this reason its contents of will be kept until October 2026.
+> Documentation is migrated over to https://mcro.de/Nuka.Cola which is nicer than this readme file. This README is now deprecated and won't be updated. However external links may direct to this README file. For this reason its contents of will be kept until October 2026.
 
 ---
 
@@ -27,8 +27,7 @@ Highlighted features:
 
 - [Build Plugins](#build-plugins)
   - [`[ImplicitBuildInterface]` plugins](#implicitbuildinterface-plugins)
-  - [`*.nuke.csx` C# script plugins](#nukecsx-c-script-plugins)
-  - [`*.Nuke.csproj` C# project plugins](#nukecsproj-c-project-plugins)
+  - [`*.Fallout.csproj` C# project plugins](#falloutcsproj-c-project-plugins)
   - [Disable re-discovering plugins](#disable-re-discovering-plugins)
 - [Folder Composition](#folder-composition)
   - [Regular folders](#regular-folders)
@@ -45,15 +44,15 @@ Name comes from Nuka Cola of the Fallout franchise.
 
 # Build Plugins
 
-Build plugins for Nuke is a way to implicitly share build tasks which the main build tool can pick up automatically from anywhere within the project. For components which are independent of each-other but they don't individually make a complete project, like a composition of those are expressing the resulting piece of software, it might not make sense for them to have independent full fledged Nuke context for each of them. For these scenarios Nuke.Cola provides a way to discover C# scripts or C# projects following a specific convention anywhere inside the subfolders of the project (recursively). These plugins can be then just distributed and re-used along these components.
+Build plugins for Fallout is a way to implicitly share build tasks which the main build tool can pick up automatically from anywhere within the project. For components which are independent of each-other but they don't individually make a complete project, like a composition of those are expressing the resulting piece of software, it might not make sense for them to have independent full fledged Fallout context for each of them. For these scenarios Nuka.Cola provides a way to discover C# scripts or C# projects following a specific convention anywhere inside the subfolders of the project (recursively). These plugins can be then just distributed and re-used along these components.
 
 <details><summary>Practical justification / reasoning / motivation</summary>
 
-This is originally developed for Unreal plugins where the main project's Nuke scripts or the pre-built independently distributed build-tools shouldn't explicitly know about the plugin composition of the project they need to work on in runtime. Unreal, or other non-dotnet project models might not have the capacity or cultural acceptance to rely on a Nuget infrastructure to distribute build scripts of these independent software components, which then could be referenced by the main project. Even if that would be plausable it would still take uncomfortable extra boilerplate for each of these software components. In case of a pre-built build tool based on a Nuke build script, this is the only way I know of to have dynamically composable software component specific build scripts considered.
+This is originally developed for Unreal plugins where the main project's Fallout scripts or the pre-built independently distributed build-tools shouldn't explicitly know about the plugin composition of the project they need to work on in runtime. Unreal, or other non-dotnet project models might not have the capacity or cultural acceptance to rely on a Nuget infrastructure to distribute build scripts of these independent software components, which then could be referenced by the main project. Even if that would be plausable it would still take uncomfortable extra boilerplate for each of these software components. In case of a pre-built build tool based on a Fallout build script, this is the only way I know of to have dynamically composable software component specific build scripts considered.
 
 </details>
 
-Build plugins are discovered before the main entry point of Nuke, if the developer uses
+Build plugins are discovered before the main entry point of Fallout, if the developer uses
 
 ```CSharp
 public static int Main () => Plugins.Execute<Build>(Execute);
@@ -69,17 +68,16 @@ public static int Main () => Execute<Build>(x => x.Compile);
 
 > [!NOTE]
 > * Your main Build class needs to be `public` for this to work.
-> * Currently it is not yet implemented to support an explicit default target, so when Nuke is executed without arguments, it will just print the help text.
+> * Currently it is not yet implemented to support an explicit default target, so when Fallout is executed without arguments, it will just print the help text.
 
 The following kinds of plugins discovered this way:
 
-* `*.nuke.csx` standalone C# script files.
-* `*.Nuke.csproj` named C# projects.
+* `*.Fallout.csproj` named C# projects.
 * `[ImplicitBuildInterface]` tagged interfaces in the main build.
 
-Scripts are better when there's a single file with few targets which don't need to interact with the main build class, projects are better for more elaborate scenarios and `[ImplicitBuildInterface]` can be used when `<Compile Include="../**/*.nuke.cs" />` is specified for the build project.
+Scripts are better when there's a single file with few targets which don't need to interact with the main build class, projects are better for more elaborate scenarios and `[ImplicitBuildInterface]` can be used when `<Compile Include="../**/*.fallout.cs" />` is specified for the build project.
 
-In all cases build interfaces inheriting `INukeBuild` are picked up and their targets and parameters are added to the final Nuke build class. [Read more about Nuke build interfaces](https://nuke.build/docs/sharing/build-components/) (or "Build Components" as they call it). Targets of Plugins have complete freedom to interact with the entire build graph, especially when the build graph is expressed first in a Nuget package library (like [Nuke.Unreal](https://github.com/microdee/Nuke.Unreal) already gives Unreal plugins a lot to work with).
+In all cases build interfaces inheriting `IFalloutBuild` are picked up and their targets and parameters are added to the final Fallout build class. [Read more about Fallout build interfaces](https://docs.fallout.build/docs/sharing/build-components/) (or "Build Components" as they call it). Targets of Plugins have complete freedom to interact with the entire build graph, especially when the build graph is expressed first in a Nuget package library (like [Nuclear](https://github.com/microdee/Nuclear) already gives Unreal plugins a lot to work with).
 
 ## `[ImplicitBuildInterface]` plugins
 
@@ -87,28 +85,29 @@ This is simply an interface defined in your main build project. It may not seem 
 
 ```XML
   <ItemGroup>
-    <Compile Include="../**/*.nuke.cs" />
+    <Compile Include="../**/*.fallout.cs" />
+    <Compile Include="../**/*.nuke.cs" /> <!-- backwards compatibility with Nuke -->
   </ItemGroup>
 ```
 
-This means that without any further configuration one can put `.nuke.cs` files anywhere in their project and write scripts in the context of their placement. This is the easiest to configure method requiring the least bboilerplate but obviously it doesn't work on pre-built nuke build-tools.
+This means that without any further configuration one can put `.fallout.cs` files anywhere in their project and write scripts in the context of their placement. This is the easiest to configure method requiring the least bboilerplate but obviously it doesn't work on pre-built Fallout build-tools.
 
 <details><summary>except...</summary>
 
-if one creates a `csproj` based build plugin which sole purpose is to include source files that way. In that case the prebuilt build tool can discover `.nuke.cs` files provided when compiling the `csproj` plugin.
+if one creates a `csproj` based build plugin which sole purpose is to include source files that way. In that case the prebuilt build tool can discover `.fallout.cs` files provided when compiling the `csproj` plugin.
 
 </details>
 
 Example:
 
 ```CSharp
-using Nuke.Common;
-using Nuke.Unreal;
-using Nuke.Cola;
+using Fallout.Common;
+using Nuclear;
+using Nuka.Cola;
 using Serilog;
 
 [ImplicitBuildInterface]
-public interface IExtraTargets : INukeBuild
+public interface IExtraTargets : IFalloutBuild
 {
     Target TestPlugin => _ => _
         .DependentFor<UnrealBuild>(b => b.Generate)
@@ -122,19 +121,19 @@ public interface IExtraTargets : INukeBuild
 <details><summary>Open for detailed explanation:</summary>
 
 ```CSharp
-using Nuke.Common;
-using Nuke.Unreal;
-using Nuke.Cola;
+using Fallout.Common;
+using Nuclear;
+using Nuka.Cola;
 using Serilog;
 
 // This attribute is necessary so other optional build components wouldn't get used unexpectedly
 [ImplicitBuildInterface]
 // The build component interface should only declare members with default implementations
 // as there's no manual way to provide those in the implementing intermediate build class.
-public interface IExtraTargets : INukeBuild
+public interface IExtraTargets : IFalloutBuild
 {
     // Define your targets or parameters freely and connect them with the build graph
-    // OR the developer can explicitly call them with `nuke test-plugin` in this case
+    // OR the developer can explicitly call them with `fallout test-plugin` in this case
     Target TestPlugin => _ => _
 
         // Automatically run this target before the Generate target is invoked.
@@ -151,82 +150,23 @@ public interface IExtraTargets : INukeBuild
 }
 ```
 
-[Read more about target definitions in NUKE.](https://nuke.build/docs/fundamentals/targets/)
+[Read more about target definitions in Fallout.](https://docs.fallout.build/docs/fundamentals/targets/)
 
 </details>
 
-## `*.nuke.csx` C# script plugins
+## `*.Fallout.csproj` C# project plugins
 
-Example:
-
-```CSharp
-#r "nuget: md.Nuke.Unreal, 2.0.5"
-
-using Nuke.Common;
-using Nuke.Unreal;
-using Serilog;
-
-public interface IExtraTargets : INukeBuild
-{
-    Target TestPlugin => _ => _
-        .DependentFor<UnrealBuild>(b => b.Generate)
-        .Executes(() =>
-        {
-            Log.Information($"Hello from folder {this.ScriptFolder()}");
-        });
-}
-```
-
-<details><summary>Open for detailed explanation:</summary>
-
-```CSharp
-#r "nuget: md.Nuke.Unreal, 2.0.5"
-
-using Nuke.Common;
-using Nuke.Unreal;
-using Serilog;
-
-// The build component interface should only declare members with default implementations
-// as there's no manual way to provide those in the implementing intermediate build class.
-public interface IExtraTargets : INukeBuild
-{
-    // Define your targets or parameters freely and connect them with the build graph
-    // OR the developer can explicitly call them with `nuke test-plugin` in this case
-    Target TestPlugin => _ => _
-
-        // Automatically run this target before the Generate target is invoked.
-        // `UnrealBuild` is a base build class providing common Unreal related targets and
-        // parameters, including `Generate`.
-        .DependentFor<UnrealBuild>(b => b.Generate)
-
-        // Finally declare what this target should actually do when invoked
-        .Executes(() =>
-        {
-            // Use this.ScriptFolder() to work with this file's location
-            Log.Information($"Hello from folder {this.ScriptFolder()}");
-        });
-}
-```
-
-[Read more about target definitions in NUKE.](https://nuke.build/docs/fundamentals/targets/)
-
-</details>
-
-You can put a `*.nuke.csx` file anywhere and it will be picked up as a Build Plugin. `Nuke.Cola` will also configure VSCode for C# scripts auto-completion support as common courtasy. In order for VSCode to pick up nuget references use `.NET: Restart Language Server` via the command palette (or `Omnisharp: Restart OmniSharp` in case that fallback is used). Debugging plugins require you to modify `.vscode/launch.json` and run the desired targets/parameters as startup. Mutliple scripts with the same name in different folders can co-exist as long as they define unique interface names.
-
-## `*.Nuke.csproj` C# project plugins
-
-You can put a `*.Nuke.csproj` named project anywhere and the build script using `Nuke.Cola` will pick it up. Simplest way to do it is via dotnet command line:
+You can put a `*.Fallout.csproj` named project anywhere and the build script using `Nuka.Cola` will pick it up. Simplest way to do it is via dotnet command line:
 
 ```
-> dotnet new classlib --name MyPlugin.Nuke
+> dotnet new classlib --name MyPlugin.Fallout
 ```
 
-then add `Nuke.Cola` Nuget package (and your own project's specific shared build components):
+then add `Nuka.Cola` Nuget package (and your own project's specific shared build components):
 
 ```
-> cd .\MyPlugin.Nuke
-> dotnet package add md.Nuke.Cola
+> cd .\MyPlugin.Fallout
+> dotnet package add Nuka.Cola
 ```
 
 and then you can proceed as with any other dotnet class library.
@@ -236,21 +176,19 @@ and then you can proceed as with any other dotnet class library.
 
 ## Disable re-discovering plugins
 
-Building plugins can take a long time, and if nuke is run repeatedly this can get worse pretty quickly. For this reason if `REUSE_COMPILED` environment variable is set to 1 or `--ReuseCompiled` is present in command line arguments, plugins are only re-built / re-discovered the first time they're needed. Consecutive runs assume that nothing is changed.
+Building plugins can take a long time, and if Fallout is run repeatedly this can get worse pretty quickly. For this reason if `REUSE_COMPILED` environment variable is set to 1 or `--ReuseCompiled` is present in command line arguments, plugins are only re-built / re-discovered the first time they're needed. Consecutive runs assume that nothing is changed.
 
-This is useful for CI runs or when nuke is run frequently locally.
-
-As an extra Nuke.Cola provides `build.ps1` / `build.sh` entry points which also respect these indicators, so they can skip directly to executing the build without going through all the checks and preparations.
+This is useful for CI runs or when Fallout is run frequently locally.
 
 # Folder Composition
 
-There are cases when one project needs to compose from one pre-existing rigid folder structure of one dependency to another rigid folder structure of the current project. For scenarios like this Nuke.Cola provides `ImportFolder` build class extension method which will copy/link the target folder and its contents according to some instructions expressed by either a YAML manifest file (by default `export.yml`) in the imported folder or provided explicitly to the `ImportFolder` extension method.
+There are cases when one project needs to compose from one pre-existing rigid folder structure of one dependency to another rigid folder structure of the current project. For scenarios like this Nuka.Cola provides `ImportFolder` build class extension method which will copy/link the target folder and its contents according to some instructions expressed by either a YAML manifest file (by default `export.yml`) in the imported folder or provided explicitly to the `ImportFolder` extension method.
 
 For example the following target:
 
 ```CSharp
 [ImplicitBuildInterface]
-public interface IImportTestFolders : INukeBuild
+public interface IImportTestFolders : IFalloutBuild
 {
     Target ImportTestFolders => _ => _
         .Executes(() => 
@@ -410,13 +348,13 @@ copy:
 
 # `Tool` extensions
 
-Nuke.Cola comes with couple of useful extensions to Nuke's `Tool` delegate.
+Nuka.Cola comes with couple of useful extensions to Fallout's `Tool` delegate.
 
 ## Tool composition with `With` extension method
 
-Whenever the Nuke Tooling API gives you a Tool delegate it is a clean slate, meaning you need to provide it your arguments, environment variables, how one reacts to its output etc. With the intended usage once these parameters are given to the `Tool` delegate it immediately executes the tool it represents.
+Whenever the Fallout Tooling API gives you a Tool delegate it is a clean slate, meaning you need to provide it your arguments, environment variables, how one reacts to its output etc. With the intended usage once these parameters are given to the `Tool` delegate it immediately executes the tool it represents.
 
-However there are cases when multiple tasks with one tool requires a common set of arguments, environment variables or any other parameters `Tool` accepts. In such cases the API preferably would still provide a `Tool` delegate but the user of that API shouldn't need to repeat the boilerplate setup for that task involving the tool. The solution Nuke.Cola provides is the `With` extension method which allows to combine together the parameters `Tool` accepts but in multiple steps. See:
+However there are cases when multiple tasks with one tool requires a common set of arguments, environment variables or any other parameters `Tool` accepts. In such cases the API preferably would still provide a `Tool` delegate but the user of that API shouldn't need to repeat the boilerplate setup for that task involving the tool. The solution Nuka.Cola provides is the `With` extension method which allows to combine together the parameters `Tool` accepts but in multiple steps. See:
 
 ```CSharp
 public static Tool MyTool => ToolResolver.GetPathTool("my-tool");
@@ -432,7 +370,7 @@ MyToolMode.WithMyEnvironment().WithSemanticLogging()("--arg value"); // excercis
 
 ## `ToolEx`
 
-A reimplementation of Nuke's `Tool` with extended features. All the tool composition features are also available for `ToolEx`.
+A reimplementation of Fallout's `Tool` with extended features. All the tool composition features are also available for `ToolEx`.
 
 ### Standard Input / Piping
 
@@ -468,7 +406,7 @@ parrot
     .Pipe(parrot)()                // Repeat again.
 ```
 
-Output (without additional Nuke logging):
+Output (without additional Fallout logging):
 
 ```
 I'm Polly
@@ -483,7 +421,7 @@ Note that unlike other 'input' extension methods, `Pipe` closes the stream by de
 
 ## Specific tool support
 
-Nuke.Cola comes with explicit support of some tools
+Nuka.Cola comes with explicit support of some tools
 
 * Python
 * VCPKG
@@ -492,10 +430,10 @@ Nuke.Cola comes with explicit support of some tools
 
 ## Arguments passing from user to tool
 
-In some cases a build may allow custom arguments to be passed from the user to a specific tool the build is using. Nuke.Cola has the "argument block" concept for that: at the end of the argument list for nuke the user can pass in blocks of arguments after the sequence `-->` so with the input
+In some cases a build may allow custom arguments to be passed from the user to a specific tool the build is using. Nuka.Cola has the "argument block" concept for that: at the end of the argument list for fallout the user can pass in blocks of arguments after the sequence `-->` so with the input
 
 ```
-> nuke mytarget --foo bar --> extra arguments /foo --bar
+> fallout mytarget --foo bar --> extra arguments /foo --bar
 ```
 
 ```csharp
@@ -505,7 +443,7 @@ Arguments.GetBlock(); //-> ["extra", "arguments", "/foo", "--bar"]
 Multiple blocks can be distinguished by name appended:
 
 ```
-> nuke mytarget --foo bar -->extra extra arguments -->foo /foo --bar
+> fallout mytarget --foo bar -->extra extra arguments -->foo /foo --bar
 ```
 
 ```csharp
@@ -518,11 +456,11 @@ Arguments.GetBlock("foo"); //-> ["/foo", "--bar"]
 ---
 
 > [!IMPORTANT]
-> Documentation is migrated over to https://mcro.de/md.Nuke.Cola which is nicer than this readme file. This README is now deprecated and won't be updated. However external links may direct to this README file. For this reason its contents of will be kept until October 2026.
+> Documentation is migrated over to https://mcro.de/Nuka.Cola which is nicer than this readme file. This README is now deprecated and won't be updated. However external links may direct to this README file. For this reason its contents of will be kept until October 2026.
 
 <div align="center">
 
-<img width="400px" src="docs/Images/nuke.cola.full.onLight.svg#gh-light-mode-only" />
-<img width="400px" src="docs/Images/nuke.cola.full.onDark.svg#gh-dark-mode-only" />
+<img width="400px" src="docs/Images/Nuka.Cola.full.onLight.svg#gh-light-mode-only" />
+<img width="400px" src="docs/Images/Nuka.Cola.full.onDark.svg#gh-dark-mode-only" />
 
 </div>

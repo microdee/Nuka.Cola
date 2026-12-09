@@ -1,24 +1,14 @@
-using System;
-using System.Diagnostics;
-using System.Linq;
 using System.Reflection;
-using Nuke.Cola;
-using Nuke.Cola.BuildPlugins;
-using Nuke.Cola.Tooling;
-using Nuke.Cola.Tooling.XMake;
-using Nuke.Common;
-using Nuke.Common.CI;
-using Nuke.Common.Execution;
-using Nuke.Common.IO;
-using Nuke.Common.ProjectModel;
-using Nuke.Common.Tooling;
-using Nuke.Common.Tools.DotNet;
-using Nuke.Common.Utilities.Collections;
+using Nuka.Cola;
+using Nuka.Cola.BuildPlugins;
+using Nuka.Cola.Tooling;
+using Nuka.Cola.Tooling.XMake;
+using Fallout.Common;
+using Fallout.Common.Tooling;
+using Fallout.Common.Tools.DotNet;
 using Serilog;
-using static Nuke.Common.EnvironmentInfo;
-using static Nuke.Common.IO.PathConstruction;
 
-public class Build : NukeBuild
+public class Build : FalloutBuild
 {
     public static int Main () => Plugins.Execute<Build>(Execute);
 
@@ -146,7 +136,7 @@ public class Build : NukeBuild
             testProgramVanilla(
                 $"Foo={regularValue} Bar={valueWithSpaces} Lorem={multilineValue}"
             );
-            Log.Information("Nuke.Cola interpolation features");
+            Log.Information("Nuka.Cola interpolation features");
             testProgramVanilla.With(
                 $"""
                 Foo={regularValue}

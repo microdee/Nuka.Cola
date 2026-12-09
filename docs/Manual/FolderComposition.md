@@ -2,13 +2,13 @@
 
 [TOC]
 
-There are cases when one project needs to compose from one pre-existing rigid folder structure of one dependency to another rigid folder structure of the current project. For scenarios like this Nuke.Cola provides `ImportFolder` build class extension method which will copy/link the target folder and its contents according to some instructions expressed by either a YAML manifest file (by default `export.yml`) in the imported folder or provided explicitly to the `ImportFolder` extension method.
+There are cases when one project needs to compose from one pre-existing rigid folder structure of one dependency to another rigid folder structure of the current project. For scenarios like this Nuka.Cola provides `ImportFolder` build class extension method which will copy/link the target folder and its contents according to some instructions expressed by either a YAML manifest file (by default `export.yml`) in the imported folder or provided explicitly to the `ImportFolder` extension method.
 
 For example the following target:
 
 ```CSharp
 [ImplicitBuildInterface]
-public interface IImportTestFolders : INukeBuild
+public interface IImportTestFolders : IFalloutBuild
 {
     Target ImportTestFolders => _ => _
         .Executes(() => 

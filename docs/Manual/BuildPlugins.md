@@ -2,7 +2,7 @@
 
 [TOC]
 
-Build plugins for Nuke is a way to implicitly share build tasks which the main build tool can pick up automatically from anywhere within the project. For components which are independent of each-other but they don't individually make a complete project, like a composition of those are expressing the resulting piece of software, it might not make sense for them to have independent full fledged Nuke context for each of them. For these scenarios Nuke.Cola provides a way to discover C# scripts or C# projects following a specific convention anywhere inside the subfolders of the project (recursively). These plugins can be then just distributed and re-used along these components.
+Build plugins for Nuke is a way to implicitly share build tasks which the main build tool can pick up automatically from anywhere within the project. For components which are independent of each-other but they don't individually make a complete project, like a composition of those are expressing the resulting piece of software, it might not make sense for them to have independent full fledged Nuke context for each of them. For these scenarios Nuka.Cola provides a way to discover C# scripts or C# projects following a specific convention anywhere inside the subfolders of the project (recursively). These plugins can be then just distributed and re-used along these components.
 
 <details><summary>Practical justification / reasoning / motivation</summary>
 
@@ -36,7 +36,7 @@ The following kinds of plugins discovered this way:
 
 Scripts are better when there's a single file with few targets which don't need to interact with the main build class, projects are better for more elaborate scenarios and `[ImplicitBuildInterface]` can be used when `<Compile Include="../**/*.nuke.cs" />` is specified for the build project.
 
-In all cases build interfaces inheriting `INukeBuild` are picked up and their targets and parameters are added to the final Nuke build class. [Read more about Nuke build interfaces](https://nuke.build/docs/sharing/build-components/) (or "Build Components" as they call it). Targets of Plugins have complete freedom to interact with the entire build graph, especially when the build graph is expressed first in a Nuget package library (like [Nuke.Unreal](https://github.com/microdee/Nuke.Unreal) already gives Unreal plugins a lot to work with).
+In all cases build interfaces inheriting `IFalloutBuild` are picked up and their targets and parameters are added to the final Nuke build class. [Read more about Nuke build interfaces](https://nuke.build/docs/sharing/build-components/) (or "Build Components" as they call it). Targets of Plugins have complete freedom to interact with the entire build graph, especially when the build graph is expressed first in a Nuget package library (like [Nuke.Unreal](https://github.com/microdee/Nuke.Unreal) already gives Unreal plugins a lot to work with).
 
 ## ImplicitBuildInterface plugins
 
@@ -59,13 +59,13 @@ if one creates a `csproj` based build plugin which sole purpose is to include so
 Example:
 
 ```CSharp
-using Nuke.Common;
+using Fallout.Common;
 using Nuke.Unreal;
-using Nuke.Cola;
+using Nuka.Cola;
 using Serilog;
 
 [ImplicitBuildInterface]
-public interface IExtraTargets : INukeBuild
+public interface IExtraTargets : IFalloutBuild
 {
     Target TestPlugin => _ => _
         .DependentFor<UnrealBuild>(b => b.Generate)
@@ -79,16 +79,16 @@ public interface IExtraTargets : INukeBuild
 <details><summary>Open for detailed explanation:</summary>
 
 ```CSharp
-using Nuke.Common;
+using Fallout.Common;
 using Nuke.Unreal;
-using Nuke.Cola;
+using Nuka.Cola;
 using Serilog;
 
 // This attribute is necessary so other optional build components wouldn't get used unexpectedly
 [ImplicitBuildInterface]
 // The build component interface should only declare members with default implementations
 // as there's no manual way to provide those in the implementing intermediate build class.
-public interface IExtraTargets : INukeBuild
+public interface IExtraTargets : IFalloutBuild
 {
     // Define your targets or parameters freely and connect them with the build graph
     // OR the developer can explicitly call them with `nuke test-plugin` in this case
@@ -119,11 +119,11 @@ Example:
 ```CSharp
 #r "nuget: md.Nuke.Unreal, 2.0.5"
 
-using Nuke.Common;
+using Fallout.Common;
 using Nuke.Unreal;
 using Serilog;
 
-public interface IExtraTargets : INukeBuild
+public interface IExtraTargets : IFalloutBuild
 {
     Target TestPlugin => _ => _
         .DependentFor<UnrealBuild>(b => b.Generate)
@@ -139,13 +139,13 @@ public interface IExtraTargets : INukeBuild
 ```CSharp
 #r "nuget: md.Nuke.Unreal, 2.0.5"
 
-using Nuke.Common;
+using Fallout.Common;
 using Nuke.Unreal;
 using Serilog;
 
 // The build component interface should only declare members with default implementations
 // as there's no manual way to provide those in the implementing intermediate build class.
-public interface IExtraTargets : INukeBuild
+public interface IExtraTargets : IFalloutBuild
 {
     // Define your targets or parameters freely and connect them with the build graph
     // OR the developer can explicitly call them with `nuke test-plugin` in this case
@@ -169,21 +169,21 @@ public interface IExtraTargets : INukeBuild
 
 </details>
 
-You can put a `*.nuke.csx` file anywhere and it will be picked up as a Build Plugin. `Nuke.Cola` will also configure VSCode for C# scripts auto-completion support as common courtasy. In order for VSCode to pick up nuget references use `.NET: Restart Language Server` via the command palette (or `Omnisharp: Restart OmniSharp` in case that fallback is used). Debugging plugins require you to modify `.vscode/launch.json` and run the desired targets/parameters as startup. Mutliple scripts with the same name in different folders can co-exist as long as they define unique interface names.
+You can put a `*.nuke.csx` file anywhere and it will be picked up as a Build Plugin. `Nuka.Cola` will also configure VSCode for C# scripts auto-completion support as common courtasy. In order for VSCode to pick up nuget references use `.NET: Restart Language Server` via the command palette (or `Omnisharp: Restart OmniSharp` in case that fallback is used). Debugging plugins require you to modify `.vscode/launch.json` and run the desired targets/parameters as startup. Mutliple scripts with the same name in different folders can co-exist as long as they define unique interface names.
 
 ## Nuke.csproj C# project plugins
 
-You can put a `*.Nuke.csproj` named project anywhere and the build script using `Nuke.Cola` will pick it up. Simplest way to do it is via dotnet command line:
+You can put a `*.Nuke.csproj` named project anywhere and the build script using `Nuka.Cola` will pick it up. Simplest way to do it is via dotnet command line:
 
 ```
 > dotnet new classlib --name MyPlugin.Nuke
 ```
 
-then add `Nuke.Cola` Nuget package (and your own project's specific shared build components):
+then add `Nuka.Cola` Nuget package (and your own project's specific shared build components):
 
 ```
 > cd .\MyPlugin.Nuke
-> dotnet package add md.Nuke.Cola
+> dotnet package add Nuka.Cola
 ```
 
 and then you can proceed as with any other dotnet class library.
@@ -197,4 +197,4 @@ Building plugins can take a long time, and if nuke is run repeatedly this can ge
 
 This is useful for CI runs or when nuke is run frequently locally.
 
-As an extra Nuke.Cola provides `build.ps1` / `build.sh` entry points which also respect these indicators, so they can skip directly to executing the build without going through all the checks and preparations.
+As an extra Nuka.Cola provides `build.ps1` / `build.sh` entry points which also respect these indicators, so they can skip directly to executing the build without going through all the checks and preparations.
