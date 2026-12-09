@@ -26,9 +26,7 @@ public class Build
         })
     ;
 
-    public IEnumerable<AbsolutePath> PushPackageFiles => [
-        (this as IPack).PackagesDirectory / "Nuka.Cola.nupkg"
-    ];
+    public IEnumerable<AbsolutePath> PushPackageFiles => (this as IPack).PackagesDirectory.GlobFiles("Nuka.Cola.*.nupkg");
 
     [Secret, Parameter] string GithubNuGetApiKey;
 
