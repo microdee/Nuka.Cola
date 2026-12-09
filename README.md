@@ -9,7 +9,7 @@ Utilities and extensions useful for any Fallout builds.
 
 </div>
 
-Name comes from Nuka Cola of the Fallout franchise.
+Name comes from Nuka Cola of the Fallout game franchise.
 
 Highlighted features:
 

@@ -4,7 +4,7 @@
 
 ## Tool Composition
 
-Whenever the Nuke Tooling API gives you a Tool delegate it is a clean slate, meaning you need to provide it your arguments, environment variables, how one reacts to its output etc. With the intended usage once these parameters are given to the `Tool` delegate it immediately executes the tool it represents.
+Whenever the Fallout Tooling API gives you a Tool delegate it is a clean slate, meaning you need to provide it your arguments, environment variables, how one reacts to its output etc. With the intended usage once these parameters are given to the `Tool` delegate it immediately executes the tool it represents.
 
 However there are cases when multiple tasks with one tool requires a common set of arguments, environment variables or any other parameters `Tool` accepts. In such cases the API preferably would still provide a `Tool` delegate but the user of that API shouldn't need to repeat the boilerplate setup for that task involving the tool. The solution Nuka.Cola provides is the `With` extension method which allows to combine together the parameters `Tool` accepts but in multiple steps. See:
 
@@ -26,7 +26,7 @@ MyToolMode
 
 ## ToolEx
 
-A reimplementation of Nuke's `Tool` with extended features. All the tool composition features are also available for `ToolEx`.
+A reimplementation of Fallout's `Tool` with extended features. All the tool composition features are also available for `ToolEx`.
 
 ### Standard Input / Piping
 
@@ -62,7 +62,7 @@ parrot
     .Pipe(parrot)()                // Repeat again.
 ```
 
-Output (without additional Nuke logging):
+Output (without additional Fallout logging):
 
 ```
 I'm Polly
